@@ -7,6 +7,7 @@ const EXTRAS = {
   espalda: { n: 'Espalda y cuello sin tensión', s: '14 mini-rutinas de 5 min', ic: '🌿' },
   oficina: { n: 'Pausas activas de oficina', s: '20 rutinas de 3 min', ic: '💼' },
   menu: { n: 'Menú antiinflamatorio de 7 días', s: 'Con lista de la compra', ic: '🥗' },
+  rodillas: { n: 'Rodillas y caderas', s: '14 rutinas suaves de 6 min', ic: '🦵' },
   fase2: { n: 'Fase 2: 8 semanas más', s: 'Días 29 a 84', ic: '🚀' },
   'fase2-4s': { n: 'Fase 2: 4 semanas más', s: 'Días 29 a 56', ic: '🚀' },
   banda: { n: 'Fuerza sentada con banda', s: '28 días', ic: '💪' },
@@ -79,9 +80,10 @@ function lista(modo, d) {
   if (modo === 'caminar' || modo === 'caminar-lite') return paseo(d);
   if (modo === 'espalda') return B1[d - 1].ej;
   if (modo === 'oficina') return B2[d - 1].ej;
+  if (modo === 'rodillas') return B3[d - 1].ej;
 }
 function titulo(modo, d) {
-  if (modo === 'espalda') return B1[d - 1].n; if (modo === 'oficina') return B2[d - 1].n;
+  if (modo === 'espalda') return B1[d - 1].n; if (modo === 'oficina') return B2[d - 1].n; if (modo === 'rodillas') return B3[d - 1].n;
   if (modo.startsWith('caminar')) return 'Paseo ' + d; if (modo.startsWith('banda')) return 'Banda · día ' + d; return 'Día ' + d;
 }
 V.sesion = (d, modo = 'main') => {
@@ -179,6 +181,7 @@ function extraLista(k, n, sub) {
 }
 V.espalda = () => extraLista('espalda', 14, d => `${d}. ${B1[d - 1].n} · 5 min`);
 V.oficina = () => extraLista('oficina', 20, d => `${d}. ${B2[d - 1].n} · 3 min`);
+V.rodillas = () => extraLista('rodillas', 14, d => `${d}. ${B3[d - 1].n} · 6 min`);
 V.fase2 = () => extraLista('fase2', 56, d => `Día ${d + 28}`);
 V['fase2-4s'] = () => extraLista('fase2-4s', 28, d => `Día ${d + 28}`);
 V.banda = () => extraLista('banda', 28, d => `Día ${d} · ${minutos(sesionBanda(d))} min`);

@@ -214,6 +214,10 @@ const B2 = ['Antes de una reunión', 'Después de una llamada larga', 'Ojos y cu
   const P = ['hombros', 'cuello', 'giro', 'tobillos', 'lateral', 'marcha', 'circulos', 'remo', 'estrellas', 'rodilla_ext', 'gato_vaca', 'w_y'];
   return { n, ej: [0, 1, 2, 3].map(j => ({ id: P[(i * 2 + j * 5) % P.length], seg: 40 })) };
 });
+const B3 = ['Rodillas al despertar', 'Cadera de estar sentada', 'Subir escaleras con calma', 'Rodilla que cruje', 'Cadera dormida', 'Tras un paseo largo', 'Piernas pesadas', 'Antes de salir de casa', 'Cadera y espalda baja', 'Rodillas en días fríos', 'Levantarte sin esfuerzo', 'Equilibrio sentada', 'Cadera más abierta', 'Piernas sueltas'].map((n, i) => {
+  const P = ['rodilla_ext', 'tobillos', 'rodillas_abrir', 'marcha', 'rodilla_pecho', 'isquio', 'talones', 'giro'];
+  return { n, ej: ['resp', ...[0, 1, 2, 3, 4].map(j => P[(i + j * 3) % P.length])].map(id => ({ id, seg: id === 'resp' ? 40 : 55 })) };
+});
 const BANDA = ['b_remo', 'b_apertura', 'b_press', 'b_curl', 'b_pierna', 'b_lateral'];
 function sesionBanda(d) { const l = [0, 1, 2, 3, 4, 5].map(j => BANDA[(d + j) % 6]); return ['resp', 'hombros', ...l, 'relax'].map(id => ({ id, seg: id === 'resp' || id === 'relax' ? 40 : 50 + Math.min(15, Math.floor((d - 1) / 7) * 5) })); }
 const CAM = ['c_paso', 'c_rodillas', 'c_talon', 'c_brazos'];
